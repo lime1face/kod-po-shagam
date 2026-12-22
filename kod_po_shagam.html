@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Код по шагам</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1a2638;--panel2:#223149;--text:#eef3fb;--muted:#aab8cc;--accent:#8bd5ca;--accent2:#c3a6ff;--bad:#ff9d9d;--good:#9be3ad}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101827,#17243a 70%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:22px 20px 12px;max-width:760px;margin:auto}h1{font-size:27px;margin:0 0 6px}header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:760px;margin:auto;padding:10px 16px 40px}.tabs{display:flex;gap:8px;margin:8px 0 18px}.tab{flex:1;border:1px solid #34445c;background:var(--panel);color:var(--muted);padding:11px 8px;border-radius:13px;font-weight:650}.tab.active{background:var(--accent);color:#10212a;border-color:var(--accent)}
+.card{background:rgba(26,38,56,.96);border:1px solid #304158;border-radius:19px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px #0002}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:750}.card h2{font-size:21px;margin:7px 0 10px}.muted{color:var(--muted);line-height:1.5}.progressline{height:7px;background:#34445c;border-radius:10px;overflow:hidden;margin:12px 0}.progressline span{display:block;height:100%;background:var(--accent);width:0}
+button{font:inherit;cursor:pointer}.primary,.secondary{border:0;border-radius:12px;padding:12px 15px;font-weight:700}.primary{background:var(--accent);color:#10212a}.secondary{background:var(--panel2);color:var(--text);border:1px solid #40516a}.full{width:100%}
+.lesson{line-height:1.55}.lesson code,pre,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.lesson code{background:#101827;padding:2px 5px;border-radius:5px;color:#d9c7ff}.example{white-space:pre-wrap;background:#0e1725;border:1px solid #34445c;border-radius:12px;padding:13px;overflow:auto;color:#d9e6f8;font-size:13px;line-height:1.5}
+textarea{width:100%;min-height:130px;resize:vertical;background:#0e1725;color:var(--text);border:1px solid #40516a;border-radius:12px;padding:13px;font-size:14px;line-height:1.5}
+.feedback{margin-top:12px;padding:12px;border-radius:11px;line-height:1.45;display:none}.feedback.good{display:block;background:#183b32;color:var(--good)}.feedback.try{display:block;background:#402b31;color:#ffd1d1}
+.options{display:grid;gap:8px;margin:12px 0}.option{padding:12px;text-align:left;border:1px solid #40516a;border-radius:12px;background:#152237;color:var(--text)}.option.selected{border-color:var(--accent);background:#203c43}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.small{font-size:13px;color:var(--muted)}.hidden{display:none}.pill{font-size:12px;border-radius:20px;padding:5px 9px;background:#2b3b53;color:#cbd8ea}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<header><h1>Код по шагам</h1><p>Небольшой тренажёр C# · без спешки, по одной задаче за раз</p></header>
+<main>
+  <div class="tabs">
+    <button class="tab active" data-tab="learn">Учиться</button>
+    <button class="tab" data-tab="practice">Практика</button>
+    <button class="tab" data-tab="progress">Прогресс</button>
+  </div>
+  <section id="learn">
+    <div class="card">
+      <div class="row"><span class="eyebrow">Твой маршрут</span><span class="pill">Урок 1 из 4</span></div>
+      <h2 id="lessonTitle">Переменные и ввод</h2>
+      <div class="progressline"><span id="lessonBar"></span></div>
+      <div class="lesson" id="lessonBody"></div>
+      <div class="row" style="margin-top:16px"><button class="secondary" id="prev">← Назад</button><button class="primary" id="next">Следующий урок →</button></div>
+    </div>
+  </section>
+  <section id="practice" class="hidden">
+    <div class="card">
+      <span class="eyebrow">Маленькая задача</span>
+      <h2 id="taskTitle">Что вернёт TryParse?</h2>
+      <p class="muted" id="taskText"></p>
+      <div class="options" id="options"></div>
+      <div id="quizFeedback" class="feedback"></div>
+      <button class="primary full" id="nextTask">Следующая задача</button>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Попробуй сам</span>
+      <h2>Поле для кода</h2>
+      <p class="muted">Напиши решение или набросай мысль. Проверка пока не автоматическая — можно использовать поле как черновик.</p>
+      <textarea id="scratch" placeholder="// Твой код здесь..."></textarea>
+      <div class="row" style="margin-top:10px"><span class="small">Черновик сохраняется на этом устройстве</span><button class="secondary" id="clear">Очистить</button></div>
+    </div>
+  </section>
+  <section id="progress" class="hidden">
+    <div class="card">
+      <span class="eyebrow">Твой прогресс</span>
+      <h2 id="progressTitle">Начинаем с основ</h2>
+      <p class="muted">Отмечай уроки после того, как сможешь объяснить идею своими словами.</p>
+      <div id="checks"></div>
+      <div class="progressline"><span id="progressBar"></span></div>
+      <p class="small" id="progressText">Пройдено 0 из 4 уроков</p>
+    </div>
+  </section>
+</main>
+<footer>Сделано для спокойной практики. Ошибки — часть обучения.</footer>
+<script>
+const lessons=[
+ {title:"Переменные и ввод",body:`<p>Переменная — это именованное место, где программа хранит значение.</p><pre class="example">int age = 18;\nstring name = "Свят";\n\nConsole.WriteLine(name);</pre><p><code>Console.ReadLine()</code> читает строку из консоли. Даже если пользователь ввёл цифры, результат сначала будет строкой.</p><p><b>Главная мысль:</b> тип переменной должен подходить под то, что ты в неё записываешь.</p>`},
+ {title:"Проверка ввода: TryParse",body:`<p><code>TryParse</code> пытается преобразовать строку в число и сообщает, получилось ли это.</p><pre class="example">bool success = int.TryParse(\n    Console.ReadLine(),\n    out int number\n);</pre><p>Здесь есть два результата:</p><ul><li><code>success</code> — <code>true</code> или <code>false</code>;</li><li><code>number</code> — полученное число, а при неудаче <code>0</code>.</li></ul><p><b>Запомни:</b> <code>out</code> позволяет методу записать значение в переменную, которую ему передали.</p>`},
+ {title:"Параметры метода",body:`<p>Параметры — это входные данные метода. Они позволяют использовать одну и ту же логику с разными значениями.</p><pre class="example">static int Add(int a, int b)\n{\n    return a + b;\n}</pre><p>Вызов <code>Add(2, 3)</code> даст 5, а <code>Add(10, 7)</code> даст 17. Сам метод переписывать не нужно.</p><p>Методу не важно, откуда пришли числа: из консоли, файла или другого метода.</p>`},
+ {title:"Что делает return",body:`<p><code>return</code> завершает выполнение метода и возвращает результат тому месту, откуда метод вызвали.</p><pre class="example">int result = Add(4, 6);\nConsole.WriteLine(result);</pre><p>Здесь метод <code>Add</code> возвращает 10, а вызывающий код сохраняет это значение в <code>result</code>.</p><p>Если метод объявлен как <code>void</code>, он не возвращает значение. Но <code>return;</code> всё ещё может досрочно завершить его выполнение.</p>`}
+];
+let current=0, completed=JSON.parse(localStorage.getItem('completedLessons')||'[]'), task=0, selected=null, correct=0;
+const tasks=[
+ {title:"Что вернёт TryParse?",text:'Пользователь ввёл строку "15". Что будет результатом вызова int.TryParse(...)?',answers:["true","false","15"],right:0,why:"Преобразование удалось, поэтому TryParse возвращает true. Само число 15 записывается в переменную out."},
+ {title:"Где окажется число?",text:'Если TryParse успешно обработал строку "42", что окажется в переменной number, объявленной через out?',answers:["true","42","0"],right:1,why:"В number попадёт само преобразованное число — 42. true возвращается отдельно как результат метода."},
+ {title:"Зачем нужны параметры?",text:"Для чего методу Add(int a, int b) нужны параметры a и b?",answers:["Чтобы метод мог работать с разными числами","Чтобы программа быстрее запускалась","Чтобы автоматически вывести числа в консоль"],right:0,why:"Параметры дают методу входные данные. Можно вызвать Add(2, 3), а затем Add(10, 7), не меняя сам метод."},
+ {title:"Что делает return?",text:"Метод Add возвращает a + b через return. Куда попадёт результат?",answers:["В консоль автоматически","Туда, где метод был вызван","В параметры a и b"],right:1,why:"return передаёт результат обратно в место вызова. Чтобы вывести его, нужно отдельно вызвать Console.WriteLine."}
+];
+function renderLesson(){let l=lessons[current];lessonTitle.textContent=l.title;lessonBody.innerHTML=l.body;lessonBar.style.width=((current+1)/lessons.length*100)+'%';document.querySelector('#learn .pill').textContent=`Урок ${current+1} из ${lessons.length}`;prev.disabled=current===0;next.textContent=current===lessons.length-1?'К прогрессу →':'Следующий урок →'}
+function renderTask(){let t=tasks[task];taskTitle.textContent=t.title;taskText.textContent=t.text;options.innerHTML='';selected=null;quizFeedback.className='feedback';quizFeedback.textContent='';t.answers.forEach((a,i)=>{let b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>{selected=i;document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quizFeedback.className='feedback '+(i===t.right?'good':'try');quizFeedback.textContent=(i===t.right?'Верно! ':'Пока не совсем. ')+t.why;if(i===t.right)correct=Math.max(correct,task+1)};options.appendChild(b)})}
+function renderProgress(){checks.innerHTML='';lessons.forEach((l,i)=>{let label=document.createElement('label');label.style.display='block';label.style.padding='10px 0';let c=document.createElement('input');c.type='checkbox';c.checked=completed.includes(i);c.onchange=()=>{completed=c.checked?[...completed,i]:completed.filter(x=>x!==i);localStorage.setItem('completedLessons',JSON.stringify(completed));renderProgress()};label.append(c,' '+l.title);checks.append(label)});progressBar.style.width=(completed.length/lessons.length*100)+'%';progressText.textContent=`Пройдено ${completed.length} из ${lessons.length} уроков`;progressTitle.textContent=completed.length===4?'Отличная работа!':completed.length?'Хорошее движение вперёд':'Начинаем с основ'}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['learn','practice','progress'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='progress')renderProgress()});
+prev.onclick=()=>{current=Math.max(0,current-1);renderLesson()};next.onclick=()=>{if(current<lessons.length-1){current++;renderLesson()}else{document.querySelector('[data-tab="progress"]').click()}};
+nextTask.onclick=()=>{task=(task+1)%tasks.length;renderTask()};clear.onclick=()=>{scratch.value='';localStorage.removeItem('scratch')};scratch.value=localStorage.getItem('scratch')||'';scratch.oninput=()=>localStorage.setItem('scratch',scratch.value);
+renderLesson();renderTask();renderProgress();
+</script>
+</body></html>
